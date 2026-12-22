@@ -12,10 +12,26 @@ package heddle
   */
 @implicitNotFound("${T} cannot travel on wires. If it is an enum or a case class, add 'derives Wire' to it")
 sealed abstract class Wire[T](val shape: Shape):
-  
+
   /** The number of wires a value takes. */
   final def width: Int = shape.width
 
+sealed trait TupleWire
+  //inline given namedTuple: [Names <: Tuple, Values <: Tuple] => Wire[TupleWire[Names, Values]] =
+
+object Wire:
+  def apply[T](using wire: Wire[T]): Wire[T] = wire
+
+  private final class Of[T](shape: Shape, to: T => Data, from: Data => T) extends Wire[T](shape):
+    private[heddle] def toData(value: T): Data  = to(value)
+    private[heddle] def fromData(data: Data): T = from(data)
+
+  // Invalid type
+  private def mismatch(shape: Shape, data: Data): Nothing = throw IllegalArgumentException(s"$data is not a $shape")
+
+  // Default binary wire
+  given boolean: Wire[Boolean] =
+    Of(Shape.Bit, b => Number(if b then 1 else 0), { case Number(n) => n == 1; case d => mismatch(Shape.Bit, d) })
 
 /** How the values of a type look on wires, as data. It drives encoding, waveforms, traces and the lifting
   * of values into netlists.
@@ -45,4 +61,3 @@ enum Shape:
     case Repeat(length, element)       => Data.Group(Vector.fill(length)(element.zero))
     case Choice(_, cases)              => Data.Case(0, cases.head.fields.map(_._2.zero))
   
-object Shape:
