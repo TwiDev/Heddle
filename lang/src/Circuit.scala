@@ -15,7 +15,7 @@ sealed abstract class Circuit[I,O](
   val name: String,
   private[heddle] val inputWire: Wire[I],
   private[heddle] val outputWire: Wire[O]
-):
+) extends Observed[I,O]:
   /** Circuit state from one cycle to the next. */
   type State
 
@@ -25,6 +25,10 @@ sealed abstract class Circuit[I,O](
   def initial: State
   def step(state: State, in: I): (State, O)
 
+  private[heddle] def latency: Int
+
+  override def toString: String =
+    s"$name: ${inputWire.shape.width} bits in, ${outputWire.shape.width} bits out, ${stateWire.width} bits of state"
 
 object Circuit:
   // Logic Combinational circuit
