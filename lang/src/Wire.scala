@@ -1,0 +1,48 @@
+package heddle
+
+/** Types whose values can travel on wires and sit in registers.
+  *
+  * Numbers, Booleans, vectors, tuples, named tuples and options of such values have an instance. Add
+  * `derives Wire` to a case class or an enum to get one:
+  * {{{
+  * enum Command derives Wire:
+  *   case Idle
+  *   case Write(register: U[4], value: U[32])
+  * }}}
+  */
+@implicitNotFound("${T} cannot travel on wires. If it is an enum or a case class, add 'derives Wire' to it")
+sealed abstract class Wire[T](val shape: Shape):
+  
+  /** The number of wires a value takes. */
+  final def width: Int = shape.width
+
+
+/** How the values of a type look on wires, as data. It drives encoding, waveforms, traces and the lifting
+  * of values into netlists.
+  **/
+
+enum Shape:
+  case Bit
+  case Unsigned(bits: Int)
+  case Signed(bits: Int)
+  case Record(name: String, fields: Vector[(String, Shape)])
+  case Repeat(length: Int, element: Shape)
+  case Choice(name: String, cases: Vector[Record])
+
+  /** The number of bits of every value of this shape. */
+  lazy val width: Int = this match
+    case Bit                     => 1
+    case Unsigned(bits)          => bits
+    case Signed(bits)            => bits
+    case Record(_, fields)       => fields.map(_._2.width).sum
+    case Repeat(length, element) => length * element.width
+    case choice: Choice          => choice.tagWidth + choice.payloadWidth
+  
+  /** What registers of this shape hold before anything is written: all bits 0. */
+  private[heddle] def zero: Data = this match
+    case Bit | Unsigned(_) | Signed(_) => Data.Number(0)
+    case Record(_, fields)             => Data.Group(fields.map(_._2.zero))
+    case Repeat(length, element)       => Data.Group(Vector.fill(length)(element.zero))
+    case Choice(_, cases)              => Data.Case(0, cases.head.fields.map(_._2.zero))
+  
+object Shape:
