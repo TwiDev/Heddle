@@ -12,6 +12,8 @@ package heddle
   */
 @implicitNotFound("${T} cannot travel on wires. If it is an enum or a case class, add 'derives Wire' to it")
 sealed abstract class Wire[T](val shape: Shape):
+  private[heddle] def toData(value: T): Data
+  private[heddle] def fromData(data: Data): T
 
   /** The number of wires a value takes. */
   final def width: Int = shape.width
@@ -29,9 +31,22 @@ object Wire:
   // Invalid type
   private def mismatch(shape: Shape, data: Data): Nothing = throw IllegalArgumentException(s"$data is not a $shape")
 
-  // Default binary wire
+  /**
+   *  Implicit Binary Wires
+   **/
   given boolean: Wire[Boolean] =
     Of(Shape.Bit, b => Number(if b then 1 else 0), { case Number(n) => n == 1; case d => mismatch(Shape.Bit, d) })
+
+  given unit: Wire[Unit] = Of(Shape.Record("Unit", Vector.empty), _ => Group(Vector.empty), _ => ())
+
+  given unsigned: [W <: Int] => (width: ValueOf[W]) => Wire[U[W]] =
+    val shape = Shape.Unsigned(width.value)
+    Of(shape, n => Number(n.value), { case Number(n) => U.unchecked(n); case d => mismatch(shape, d) })
+
+  given signed: [W <: Int] => (width: ValueOf[W]) => Wire[S[W]] =
+    val shape = Shape.Signed(width.value)
+    Of(shape, n => Number(n.value), { case Number(n) => S.unchecked(n); case d => mismatch(shape, d) })
+
 
 /** How the values of a type look on wires, as data. It drives encoding, waveforms, traces and the lifting
   * of values into netlists.
@@ -60,4 +75,11 @@ enum Shape:
     case Record(_, fields)             => Data.Group(fields.map(_._2.zero))
     case Repeat(length, element)       => Data.Group(Vector.fill(length)(element.zero))
     case Choice(_, cases)              => Data.Case(0, cases.head.fields.map(_._2.zero))
+
+private[heddle] enum Data:
+    /** A number or a Boolean, by its numeric value. */
+    case Number(value: BigInt)
+    case Group(items: Vector[Data])
+    case Case(index: Int, payload: Vector[Data])
+
   
