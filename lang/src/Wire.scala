@@ -1,5 +1,7 @@
 package heddle
 
+import heddle.core.Word
+
 /** Types whose values can travel on wires and sit in registers.
   *
   * Numbers, Booleans, vectors, tuples, named tuples and options of such values have an instance. Add
@@ -18,10 +20,21 @@ sealed abstract class Wire[T](val shape: Shape):
   /** The number of wires a value takes. */
   final def width: Int = shape.width
 
+  final def encode(value: T): BigInt = shape.encode(toData(value))
+
+  final def decode(bits: BigInt): Option[T] =
+    require(bits >= 0 && bits.bitLength <= width, s"$bits is not a pattern of $width bits")
+    shape.decode(bits).map(fromData)
+
+  final def zero: T = fromData(shape.zero)
+
+
 sealed trait TupleWire
   //inline given namedTuple: [Names <: Tuple, Values <: Tuple] => Wire[TupleWire[Names, Values]] =
 
 object Wire:
+  import Data.{Case, Group, Number}
+
   def apply[T](using wire: Wire[T]): Wire[T] = wire
 
   private final class Of[T](shape: Shape, to: T => Data, from: Data => T) extends Wire[T](shape):
@@ -76,10 +89,51 @@ enum Shape:
     case Repeat(length, element)       => Data.Group(Vector.fill(length)(element.zero))
     case Choice(_, cases)              => Data.Case(0, cases.head.fields.map(_._2.zero))
 
+  private[heddle] def encode(data: Data): BigInt = (this, data) match
+    case (Bit | Unsigned(_), Data.Number(value))     => value
+    case (Signed(bits), Data.Number(value))          => Word.truncate(value, bits)
+    case (Record(_, fields), Data.Group(items))      => Shape.pack(fields.map(_._2).zip(items))
+    case (Repeat(_, element), Data.Group(items))     => Shape.pack(items.map(element -> _))
+    case (choice: Choice, Data.Case(index, payload)) =>
+      val fields = choice.cases(index).fields.map(_._2)
+      BigInt(index) | (Shape.pack(fields.zip(payload)) << choice.tagWidth)
+    case _ => throw IllegalArgumentException(s"$data is not a $this")
+
+  private[heddle] def decode(bits: BigInt): Option[Data] = this match
+    case Bit | Unsigned(_)       => Some(Data.Number(bits))
+    case Signed(width)           => Some(Data.Number(Word.signed(bits, width)))
+    case Record(_, fields)       => Shape.unpack(fields.map(_._2), bits).map(Data.Group(_))
+    case Repeat(length, element) => Shape.unpack(Vector.fill(length)(element), bits).map(Data.Group(_))
+    case choice: Choice          =>
+      val index = Word.truncate(bits, choice.tagWidth).toInt
+      for
+        record <- choice.cases.lift(index)
+        payload = bits >> choice.tagWidth
+        if payload.bitLength <= record.width
+        items <- Shape.unpack(record.fields.map(_._2), payload)
+      yield Data.Case(index, items)
+
+object Shape:
+  extension (choice: Choice)
+    private[heddle] def tagWidth: Int     = BigInt(choice.cases.size - 1).bitLength
+    private[heddle] def payloadWidth: Int = choice.cases.map(_.width).max
+
+  private def pack(items: Vector[(Shape, Data)]): BigInt =
+    items.foldRight(Word.zero) { case ((shape, data), above) => shape.encode(data) | (above << shape.width) }
+
+  private def unpack(shapes: Vector[Shape], bits: BigInt): Option[Vector[Data]] =
+    shapes
+      .foldLeft(Option((bits, Vector.empty[Data]))): (state, shape) =>
+        for
+          (rest, done) <- state
+          data         <- shape.decode(Word.truncate(rest, shape.width))
+        yield (rest >> shape.width, done :+ data)
+      .map(_._2)
+
 private[heddle] enum Data:
-    /** A number or a Boolean, by its numeric value. */
-    case Number(value: BigInt)
-    case Group(items: Vector[Data])
-    case Case(index: Int, payload: Vector[Data])
+  /** A number or a Boolean, by its numeric value. */
+  case Number(value: BigInt)
+  case Group(items: Vector[Data])
+  case Case(index: Int, payload: Vector[Data])
 
   
