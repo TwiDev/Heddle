@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" role="img" aria-label="72 FPGAs were tried for one circuit. 38 can hold it. Four of them are the best: no other is both smaller and faster. They are small and fast, and lie at the upper left." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"><style>@keyframes m0{0%{transform:translate(213.9px,108.2px);opacity:0}1.50%{transform:translate(213.9px,108.2px);opacity:0}2.50%{transform:translate(213.9px,108.2px);opacity:1}3%{transform:translate(213.9px,108.2px);opacity:1}3.05%{transform:translate(85.3px,179.5px);opacity:1}3.55%{transform:translate(85.3px,179.5px);opacity:1}3.60%{transform:translate(498.3px,100.4px);opacity:1}4.10%{transform:translate(498.3px,100.4px);opacity:1}4.15%{transform:translate(617.6px,100.0px);opacity:1}4.65%{transform:translate(617.6px,100.0px);opacity:1}4.70%{transform:translate(232.0px,100.0px);opacity:1}5.20%{transform:translate(232.0px,100.0px);opacity:1}5.25%{transform:translate(201.3px,208.0px);opacity:1}5.75%{transform:translate(201.3px,208.0px);opacity:1}5.80%{transform:translate(412.5px,166.0px);opacity:1}6.30%{transform:translate(412.5px,166.0px);opacity:1}6.35%{transform:translate(510.4px,62.9px);opacity:1}6.85%{transform:translate(510.4px,62.9px);opacity:1}6.90%{transform:translate(531.7px,141.2px);opacity:1}7.40%{transform:translate(531.7px,141.2px);opacity:1}7.45%{transform:translate(265.4px,200.5px);opacity:1}7.95%{transform:translate(265.4px,200.5px);opacity:1}8%{transform:translate(188.8px,231.2px);opacity:1}8.50%{transform:translate(188.8px,231.2px);opacity:1}8.55%{transform:translate(488.6px,131.5px);opacity:1}9.05%{transform:translate(488.6px,131.5px);opacity:1}9.10%{transform:translate(329.4px,119.9px);opacity:1}9.60%{transform:translate(329.4px,119.9px);opacity:1}9.65%{transform:translate(268.2px,244.0px);opacity:1}10.15%{transform:translate(268.2px,244.0px);opacity:1}10.20%{transform:translate(237.5px,113.1px);opacity:1}10.70%{transform:translate(237.5px,113.1px);opacity:1}10.75%{transform:translate(414.8px,201.3px);opacity:1}11.25%{transform:translate(414.8px,201.3px);opacity:1}11.30%{transform:translate(647.2px,92.5px);opacity:1}11.80%{transform:translate(647.2px,92.5px);opacity:1}11.85%{transform:translate(292.3px,105.6px);opacity:1}12.35%{transform:translate(292.3px,105.6px);opacity:1}12.40%{transform:translate(500.2px,190.4px);opacity:1}12.90%{transform:translate(500.2px,190.4px);opacity:1}12.95%{transform:translate(258.4px,208.8px);opacity:1}13.45%{transform:translate(258.4px,208.8px);opacity:1}13.50%{transform:translate(129.9px,97.7px);opacity:1}14%{transform:translate(129.9px,97.7px);opacity:1}14.05%{transform:translate(347.0px,109.7px);opacity:1}14.55%{transform:translate(347.0px,109.7px);opacity:1}14.60%{transform:translate(193.9px,110.5px);opacity:1}15.10%{transform:translate(193.9px,110.5px);opacity:1}15.15%{transform:translate(716.8px,71.1px);opacity:1}15.65%{transform:translate(716.8px,71.1px);opacity:1}15.70%{transform:translate(126.2px,164.9px);opacity:1}16.20%{transform:translate(126.2px,164.9px);opacity:1}16.25%{transform:translate(266.8px,152.9px);opacity:1}16.75%{transform:translate(266.8px,152.9px);opacity:1}16.80%{transform:translate(242.2px,91.0px);opacity:1}17.30%{transform:translate(242.2px,91.0px);opacity:1}17.35%{transform:translate(428.7px,65.9px);opacity:1}17.85%{transform:translate(428.7px,65.9px);opacity:1}17.90%{transform:translate(398.1px,68.1px);opacity:1}18.40%{transform:translate(398.1px,68.1px);opacity:1}18.45%{transform:translate(336.8px,196.0px);opacity:1}18.95%{transform:translate(336.8px,196.0px);opacity:1}19%{transform:translate(327.6px,85.4px);opacity:1}19.50%{transform:translate(327.6px,85.4px);opacity:1}19.55%{transform:translate(590.6px,101.1px);opacity:1}20.05%{transform:translate(590.6px,101.1px);opacity:1}20.10%{transform:translate(333.6px,239.5px);opacity:1}20.60%{transform:translate(333.6px,239.5px);opacity:1}20.65%{transform:translate(174.4px,63.6px);opacity:1}21.15%{transform:translate(174.4px,63.6px);opacity:1}21.20%{transform:translate(180.5px,152.5px);opacity:1}21.70%{transform:translate(180.5px,152.5px);opacity:1}21.75%{transform:translate(361.0px,132.6px);opacity:1}22.25%{transform:translate(361.0px,132.6px);opacity:1}22.30%{transform:translate(556.8px,150.6px);opacity:1}22.80%{transform:translate(556.8px,150.6px);opacity:1}22.85%{transform:translate(412.9px,127.8px);opacity:1}23.35%{transform:translate(412.9px,127.8px);opacity:1}24.85%{transform:translate(412.9px,127.8px);opacity:0}100%{transform:translate(412.9px,127.8px);opacity:0}}.m0{animation:m0 20s linear infinite both}@keyframes m1{0%{opacity:0}25.85%{opacity:0}27.35%{opacity:1}97.25%{opacity:1}99.25%{opacity:0}100%{opacity:0}}.m1{animation:m1 20s linear infinite both}@keyframes m2{0%{opacity:0}23.85%{opacity:0}25.35%{opacity:1}97.25%{opacity:1}99.25%{opacity:0}100%{opacity:0}}.m2{animation:m2 20s linear infinite both}@keyframes m3{0%{opacity:0}24.45%{opacity:0}25.95%{opacity:1}97.25%{opacity:1}99.25%{opacity:0}100%{opacity:0}}.m3{animation:m3 20s linear infinite both}@keyframes m4{0%{opacity:0}25.05%{opacity:0}26.55%{opacity:1}97.25%{opacity:1}99.25%{opacity:0}100%{opacity:0}}.m4{animation:m4 20s linear infinite both}@keyframes m5{0%{opacity:0}25.65%{opacity:0}27.15%{opacity:1}97.25%{opacity:1}99.25%{opacity:0}100%{opacity:0}}.m5{animation:m5 20s linear infinite both}@keyframes m6{0%{opacity:0}27.35%{opacity:0}28.85%{opacity:1}97.25%{opacity:1}99.25%{opacity:0}100%{opacity:0}}.m6{animation:m6 20s linear infinite both}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x=".5" y=".5" width="819" height="315" rx="12" fill="#0d1117" stroke="#30363d"/>
+<path d="M56 243.2H740" stroke="#30363d" stroke-width="1"/>
+<text x="46" y="247.75" font-size="13" fill="#9198a1" text-anchor="end">9</text>
+<path d="M56 205.8H740" stroke="#30363d" stroke-width="1"/>
+<text x="46" y="210.25" font-size="13" fill="#9198a1" text-anchor="end">10</text>
+<path d="M56 168.2H740" stroke="#30363d" stroke-width="1"/>
+<text x="46" y="172.75" font-size="13" fill="#9198a1" text-anchor="end">11</text>
+<path d="M56 130.8H740" stroke="#30363d" stroke-width="1"/>
+<text x="46" y="135.25" font-size="13" fill="#9198a1" text-anchor="end">12</text>
+<path d="M56 93.2H740" stroke="#30363d" stroke-width="1"/>
+<text x="46" y="97.75" font-size="13" fill="#9198a1" text-anchor="end">13</text>
+<path d="M56 55.8H740" stroke="#30363d" stroke-width="1"/>
+<text x="46" y="60.25" font-size="13" fill="#9198a1" text-anchor="end">14</text>
+<text x="64" y="286" font-size="13" fill="#9198a1" text-anchor="middle">6</text>
+<text x="156.8" y="286" font-size="13" fill="#9198a1" text-anchor="middle">8</text>
+<text x="249.6" y="286" font-size="13" fill="#9198a1" text-anchor="middle">10</text>
+<text x="342.4" y="286" font-size="13" fill="#9198a1" text-anchor="middle">12</text>
+<text x="435.2" y="286" font-size="13" fill="#9198a1" text-anchor="middle">14</text>
+<text x="528" y="286" font-size="13" fill="#9198a1" text-anchor="middle">16</text>
+<text x="620.8" y="286" font-size="13" fill="#9198a1" text-anchor="middle">18</text>
+<text x="713.6" y="286" font-size="13" fill="#9198a1" text-anchor="middle">20</text>
+<text x="24" y="26" font-size="13" fill="#9198a1" font-weight="600">MHz</text>
+<text x="796" y="286" font-size="13" fill="#9198a1" font-weight="600" text-anchor="end">mm²</text>
+<circle cx="85.3" cy="179.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="126.2" cy="164.9" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="129.9" cy="97.7" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="174.4" cy="63.6" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="180.5" cy="152.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="188.8" cy="231.2" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="193.9" cy="110.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="201.3" cy="208.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="213.9" cy="108.2" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="232.0" cy="100.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="237.5" cy="113.1" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="242.2" cy="91.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="258.4" cy="208.8" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="265.4" cy="200.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="266.8" cy="152.9" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="268.2" cy="244.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="292.3" cy="105.6" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="327.6" cy="85.4" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="329.4" cy="119.9" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="333.6" cy="239.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="336.8" cy="196.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="347.0" cy="109.7" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="361.0" cy="132.6" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="398.1" cy="68.1" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="412.5" cy="166.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="412.9" cy="127.8" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="414.8" cy="201.3" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="428.7" cy="65.9" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="488.6" cy="131.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="498.3" cy="100.4" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="500.2" cy="190.4" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="510.4" cy="62.9" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="531.7" cy="141.2" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="556.8" cy="150.6" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="590.6" cy="101.1" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="617.6" cy="100.0" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="647.2" cy="92.5" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="716.8" cy="71.1" r="5" fill="#5b6572" stroke="#0d1117" stroke-width="1.5"/>
+<circle class="m0" opacity="0" r="10" fill="none" stroke="#f0b400" stroke-width="2.500"/>
+<path class="m1" d="M85.3 262V179.5H126.2V164.9H129.9V97.7H174.4V63.6H746.1" fill="none" stroke="#5f7cf2" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle class="m2" cx="85.3" cy="179.5" r="7.5" fill="#5f7cf2" stroke="#0d1117" stroke-width="2"/>
+<circle class="m3" cx="126.2" cy="164.9" r="7.5" fill="#5f7cf2" stroke="#0d1117" stroke-width="2"/>
+<circle class="m4" cx="129.9" cy="97.7" r="7.5" fill="#5f7cf2" stroke="#0d1117" stroke-width="2"/>
+<circle class="m5" cx="174.4" cy="63.6" r="7.5" fill="#5f7cf2" stroke="#0d1117" stroke-width="2"/>
+<g class="m6"><text x="188.896" y="44" font-size="15" fill="#a3b5ff" font-weight="600">4 are the best</text><text x="296.896" y="44" font-size="14" fill="#9198a1">no other is both smaller and faster</text></g>
+</svg>
